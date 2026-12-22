@@ -4,76 +4,119 @@ tag-template: "$RESOLVED_VERSION"
 # Categories match exactly with PR labels from labeler.yml
 categories:
   - title: "🚀 New Features"
-    labels:
-      - "feature"
-      - "enhancement"
+    when:
+      labels:
+        - "feature"
+        - "enhancement"
 
   - title: "🎮 Game Development"
-    labels:
-      - "game-logic"
-      - "graphics"
-      - "audio"
-      - "pixi-components"
+    when:
+      labels:
+        - "game-logic"
+        - "graphics"
+        - "audio"
+        - "pixi-components"
 
   - title: "🎨 UI/UX Improvements"
-    labels:
-      - "ui"
-      - "design"
-      - "style"
+    when:
+      labels:
+        - "ui"
+        - "design"
+        - "style"
 
   - title: "🏗️ Infrastructure & Performance"
-    labels:
-      - "infrastructure"
-      - "performance"
-      - "build"
-      - "config"
+    when:
+      labels:
+        - "infrastructure"
+        - "performance"
+        - "build"
+        - "config"
 
   - title: "🔄 Code Quality & Refactoring"
-    labels:
-      - "refactor"
-      - "testing"
-      - "types"
+    when:
+      labels:
+        - "refactor"
+        - "testing"
+        - "types"
 
   - title: "🔒 Security & Compliance"
-    labels:
-      - "security"
+    when:
+      labels:
+        - "security"
 
   - title: "📝 Documentation"
-    labels:
-      - "documentation"
+    when:
+      labels:
+        - "documentation"
 
   - title: "📦 Dependencies"
-    labels:
-      - "dependencies"
-      - "javascript"
-      - "github_actions"
+    when:
+      labels:
+        - "dependencies"
+        - "javascript"
+        - "github_actions"
     
   - title: "🐛 Bug Fixes"
-    labels:
-      - "bug"
-      - "fix"
+    when:
+      labels:
+        - "bug"
+        - "fix"
 
   - title: "🧪 Test Coverage Improvements"
-    labels:
-      - "test-coverage-impact"
-      - "needs-tests"
-      - "high-coverage"
-      - "e2e"
+    when:
+      labels:
+        - "test-coverage-impact"
+        - "needs-tests"
+        - "high-coverage"
+        - "e2e"
 
   - title: "🎨 Assets & Resources"
-    labels:
-      - "assets"
+    when:
+      labels:
+        - "assets"
 
   - title: "🔧 Development Environment"
-    labels:
-      - "devcontainer"
+    when:
+      labels:
+        - "devcontainer"
 
   - title: "⚙️ Component Updates"
-    labels:
-      - "component-app"
-      - "component-main"
-      - "component-game"
-      - "component-ui"
+    when:
+      labels:
+        - "component-app"
+        - "component-main"
+        - "component-game"
+        - "component-ui"
+
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      labels:
+        - "major"
+        - "breaking"
+
+  - type: "version-resolver"
+    semver-increment: "minor"
+    when:
+      labels:
+        - "feature"
+        - "enhancement"
+        - "game-logic"
+        - "graphics"
+        - "audio"
+        - "pixi-components"
+
+  - type: "version-resolver"
+    semver-increment: "patch"
+    when:
+      labels:
+        - "bug"
+        - "fix"
+        - "security"
+        - "dependencies"
+        - "documentation"
+        - "performance"
+        - "refactor"
 
 change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
 change-title-escapes: '\<*_&' # Escape markdown special characters
@@ -102,30 +145,6 @@ template: |
   Thanks to $CONTRIBUTORS for their contributions to this release!
 
   **Full Changelog**: https://github.com/Hack23/game/compare/$PREVIOUS_TAG...$RESOLVED_VERSION
-
-version-resolver:
-  major:
-    labels:
-      - "major"
-      - "breaking"
-  minor:
-    labels:
-      - "feature"
-      - "enhancement"
-      - "game-logic"
-      - "graphics"
-      - "audio"
-      - "pixi-components"
-  patch:
-    labels:
-      - "bug"
-      - "fix"
-      - "security"
-      - "dependencies"
-      - "documentation"
-      - "performance"
-      - "refactor"
-  default: patch
 
 # Autolabeler is BACKUP for PRs without labels
 # Primary labeling happens via .github/labeler.yml
