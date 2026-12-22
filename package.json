@@ -1,7 +1,7 @@
 {
   "name": "game-app",
   "private": true,
-  "version": "1.2.148",
+  "version": "1.2.149",
   "type": "module",
   "scripts": {
     "dev": "vite --host --open",
