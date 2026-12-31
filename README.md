@@ -43,27 +43,28 @@ For complete security policy mapping and detailed compliance information, see:
 ## Features
 
 - ⚡ **Vite 8** - Fast build tool and dev server
-- ⚛️ **React 19.2.x** - Modern React with hooks
-- 🔷 **TypeScript 7 RC + TypeScript 6 compatibility** - Side-by-side compiler setup using the `typescript-7` alias and `@typescript/typescript6`
-- 🧪 **Vitest 4** - Fast unit testing with coverage
-- 🌲 **Cypress 15** - Reliable E2E testing
+- ⚛️ **React 19.3** - Modern React with hooks
+- 🔷 **TypeScript 7 RC + TypeScript 6 compatibility** - TypeScript 7 for builds, with TypeScript 6 available through the `typescript` alias
+- 🧪 **Vitest 5** - Fast unit testing with coverage
+- 🌲 **Cypress 16** - Reliable E2E testing
 - 📦 **ESLint 10** - Code linting with TypeScript rules
 - 🔄 **GitHub Actions** - Automated testing and reporting
-- 🎮 **Three.js 0.185.x** - High-performance 3D WebGL renderer
-- 🎨 **@react-three/fiber 9.6.x** - React renderer for Three.js
+- 🎮 **Three.js 0.188** - High-performance 3D WebGL renderer
+- 🎨 **@react-three/fiber 9.8** - React renderer for Three.js
 - 🛠️ **@react-three/drei 10.7.x** - Useful helpers for react-three-fiber
 - 🎵 **Howler.js 2.2.x** - Audio library for games
 - 📖 **TypeDoc** - API documentation generation with ISMS references
 
 ## Current Stack
 
-The template is currently aligned with the following versions:
+Versions below are maintained in `package.json`:
 
-- **Vite** 8.1.3
-- **React** 19.2.7 and **React DOM** 19.2.7
-- **TypeScript 7 RC** with **TypeScript 6.0.2** compatibility via `@typescript/typescript6`
-- **Three.js** 0.185.1
-- **Vitest** 4.1.10 and **Cypress** 15.18.1
+- **Node.js** 26 or later
+- **React** 19.3.1 and **React DOM** 19.3.1
+- **Three.js** 0.188.0, **@react-three/fiber** 9.8.2, and **@react-three/drei** 10.7.9
+- **Vite** 8.4.6 and **TypeScript 7** 7.0.1-rc (build compiler)
+- **TypeScript 6** 6.0.2 is also available through the `typescript` package alias
+- **Vitest** 5.1.2, **Cypress** 16.7.0, and **ESLint** 10.17.0
 - **Howler.js** 2.2.4
 
 ## 🤖 GitHub Copilot Custom Agents & Skills
