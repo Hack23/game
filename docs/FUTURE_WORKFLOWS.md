@@ -129,26 +129,26 @@ If CI fails after the upgrade to Node.js 27:
 
 ### Current State
 
-TypeScript **6.0.3** is in use. The `@typescript-eslint 8.59.2` peer dependency constraint is `typescript >=4.8.4 <6.1.0`.
+TypeScript **6.0.3** is installed as `typescript`, and TypeScript **7.1.2** is installed as `typescript-7` and used by the build script. Keep the TypeScript 7 alias aligned with the build compiler until the TypeScript 7 migration is complete.
 
-### TypeScript 6.1 Upgrade (Expected ~June 2026)
+### TypeScript 6.1 Upgrade
 
-When TypeScript 6.1 is released:
+Before upgrading to TypeScript 6.1:
 
-1. **Check `@typescript-eslint` compatibility** — version 8.59.2 requires `<6.1.0`; a newer release will be needed
+1. **Check `@typescript-eslint` compatibility** with TypeScript 6.1 and update the parser and plugin if needed
 2. **Update `@typescript-eslint`** to a version supporting TS 6.1
 3. **Update `package.json`** — change `typescript` to the new version
 4. **Run full validation** — `npm run build`, `npm run lint`, `npm run test`
 5. **Review breaking changes** — consult [TypeScript release notes](https://devblogs.microsoft.com/typescript/)
 
-### TypeScript 7.0 Upgrade (Expected ~2027)
+### Completing the TypeScript 7 Migration
 
-Major version upgrades may require:
+The build currently uses TypeScript 7.1.2 through the `typescript-7` alias. Before making it the default `typescript` package:
 
-- Code changes for stricter type checking
-- `tsconfig.json` updates for new compiler options
-- `@typescript-eslint` major version upgrade
-- Dedicated PR with full test suite validation
+- Check `@typescript-eslint` compatibility with the selected TypeScript 7 release
+- Update the build script and remove the alias only after compatibility is confirmed
+- Run full validation with `npm run build`, `npm run lint`, and `npm run test`
+- Review breaking changes in the [TypeScript release notes](https://devblogs.microsoft.com/typescript/)
 
 ---
 
