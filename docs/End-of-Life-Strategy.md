@@ -21,13 +21,12 @@ This document defines the strategy for managing Node.js runtime and TypeScript c
 
 ### TypeScript
 
-| TypeScript | Release Date | Status | Support Until |
-|-----------|-------------|--------|---------------|
-| **6.0.3** | Mar 2026 | ✅ **Active — in use** | Until 7.0 release (~12 months) |
-| 5.9.x | Feb 2026 | Previous stable | Limited — security patches only |
-| 5.8.x | Dec 2025 | End of life | ❌ No support |
+| Package | Version | Usage |
+|---------|---------|-------|
+| `typescript` | **6.0.3** | TypeScript 6 compiler package |
+| `typescript-7` | **7.1.2** | TypeScript 7 build compiler alias |
 
-> **Note:** TypeScript 6.0 is a major release with breaking changes including stricter module resolution with `moduleResolution: "bundler"`, removal of implicit `global` namespace, and stricter `NodeJS` namespace handling. The project uses `@typescript-eslint 8.59.2` which supports `typescript >=4.8.4 <6.1.0`.
+> **Note:** `@typescript-eslint` 8.79.0's parser supports TypeScript `>=4.8.4 <6.1.0`, while its plugin requires the `@typescript/native` peer at TypeScript `>=7.1.2 <7.2.0`. Recheck both compiler peer constraints when upgrading either TypeScript package.
 
 ---
 
@@ -156,10 +155,11 @@ When a new Node.js version is released:
 
 | Tool | Current Version | Peer Constraint | Upgrade Path |
 |------|----------------|-----------------|-------------|
-| TypeScript | **6.0.3** | — | Follow quarterly releases |
-| @typescript-eslint | **8.59.2** | `typescript >=4.8.4 <6.1.0` | Must update before TS 6.1 |
-| Vite | **8.0.3** | — | Follow major releases |
-| Vitest | **4.1.2** | — | Keep aligned with Vite |
+| TypeScript (`typescript`) | **6.0.3** | Parser supports `<6.1.0` | Keep as the TypeScript 6 compiler package |
+| TypeScript (`typescript-7`) | **7.1.2** | `@typescript/native >=7.1.2 <7.2.0` | Build compiler alias; verify compatibility before making it the default |
+| @typescript-eslint | **8.79.0** | Parser `<6.1.0`; native peer `>=7.1.2 <7.2.0` | Recheck peer constraints when updating either compiler |
+| Vite | **8.4.6** | — | Follow major releases |
+| Vitest | **5.1.2** | — | Keep aligned with Vite |
 
 ---
 

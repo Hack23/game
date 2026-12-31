@@ -44,7 +44,7 @@ For complete security policy mapping and detailed compliance information, see:
 
 - ⚡ **Vite 8** - Fast build tool and dev server
 - ⚛️ **React 19.3** - Modern React with hooks
-- 🔷 **TypeScript 7 RC + TypeScript 6 compatibility** - TypeScript 7 for builds, with TypeScript 6 available through the `typescript` alias
+- 🔷 **TypeScript 6.0.3 + TypeScript 7.1.2** - TypeScript 7 for builds through the `typescript-7` alias, with TypeScript 6 as the `typescript` package
 - 🧪 **Vitest 5** - Fast unit testing with coverage
 - 🌲 **Cypress 16** - Reliable E2E testing
 - 📦 **ESLint 10** - Code linting with TypeScript rules
@@ -62,8 +62,8 @@ Versions below are maintained in `package.json`:
 - **Node.js** 26 or later
 - **React** 19.3.1 and **React DOM** 19.3.1
 - **Three.js** 0.188.0, **@react-three/fiber** 9.8.2, and **@react-three/drei** 10.7.9
-- **Vite** 8.4.6 and **TypeScript 7** 7.0.1-rc (build compiler)
-- **TypeScript 6** 6.0.2 is also available through the `typescript` package alias
+- **Vite** 8.4.6 and **TypeScript 7** 7.1.2 through the `typescript-7` alias (build compiler)
+- **TypeScript 6** 6.0.3 through the `typescript` package
 - **Vitest** 5.1.2, **Cypress** 16.7.0, and **ESLint** 10.17.0
 - **Howler.js** 2.2.4
 
